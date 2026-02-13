@@ -1,0 +1,130 @@
+Domain Name System (DNS) Hierarchy
+
+The DNS structure is organized like an inverted tree, starting from the Root Domain (.) at the top and branching downward into TLDs, SLDs, and subdomains.
+
+1️⃣ Root Level Domain (.)
+
+        Represented by a dot (.) — usually hidden.
+        
+        Topmost level in DNS hierarchy.
+        
+        Managed globally by IANA/ICANN.
+        
+        Directs queries to appropriate Top-Level Domain (TLD) servers.
+        
+        Maintained using the Root Zone File.
+        
+        Secured using DNSSEC (Root KSK).
+        
+        13 logical root server systems operate worldwide.
+
+2️⃣ Top-Level Domain (TLD)
+
+    The last part of a domain name (after the final dot).
+
+Example:
+In example.com → .com is the TLD.
+
+🔹 Types of TLDs
+    Type	                Description	                    Examples
+    gTLD	            Generic domains	                .com, .org, .net, .info
+    ccTLD	            Country-based domains	        .us, .uk, .in, .jp
+    sTLD	            Sponsored domains	            .edu, .gov, .mil
+    New gTLD	        Modern domains	                .app, .tech, .blog, .store
+Infrastructure TLD	    Used for DNS operations	        .arpa
+
+
+3️⃣ Second-Level Domain (SLD)
+
+The part before the TLD.
+
+Example:
+        In google.com → google is the SLD.
+
+🔹 Types of SLD
+
+Generic/Custom SLD
+
+        myblog.com
+        wikipedia.org
+
+Structured SLD (Mostly under ccTLDs)
+
+    Country	                          Example	                        Purpose
+UK	co.uk, gov.uk, ac.uk	        Commercial,                 Government, Academic
+India	co.in, gov.in, ac.in	    Commercial,                 Government, Academic
+Japan	co.jp, go.jp	            Company,                    Government
+
+Brand-Controlled SLD
+
+        search.google
+        
+        secure.bank
+        
+Reserved SLD
+        
+        example.com
+        
+        nic.in
+
+4️⃣ Subdomain (Third Level & Below)
+
+    A subdomain appears before the SLD.
+
+Example:
+blog.google.com
+
+        blog = Subdomain
+        google.com = Main Domain
+
+You can create unlimited subdomains if you own the domain.
+
+🔹 Common Examples
+            Subdomain	                               Purpose
+        www.example.com	                            Main website
+        blog.example.com	                        Blog section
+        shop.example.com	                        Online store
+        mail.example.com	                        Mail server
+        dev.example.com	                            Testing environment
+
+5️⃣ Subdomain vs Subdirectory
+        Subdomain	                                            Subdirectory
+    blog.example.com	                                    example.com/blog
+    Can use separate hosting	                            Same hosting
+    Treated as separate site	                             Part of main site
+
+
+6️⃣ Hostname
+
+    A hostname is the label assigned to a device/server.
+
+Example:
+        In mail.example.com → mail is the hostname.
+
+🔹 Hostname Rules
+    
+            Letters (a–z), digits (0–9), hyphen (-)
+                    
+            Max 63 characters per label
+                    
+            Not case sensitive
+                    
+            Cannot start/end with hyphen
+                    
+            No special characters
+
+
+
+🔹 Example
+Component	                                Example
+Hostname	                                server1
+Domain	                                    example.com
+FQDN	                                    server1.example.com
+
+
+
+📌 DNS Hierarchy Summary
+. (Root)
+   └── .com (TLD)
+        └── google (SLD)
+             └── mail (Subdomain/Hostname)
