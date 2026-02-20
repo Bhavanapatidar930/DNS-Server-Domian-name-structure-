@@ -1,0 +1,162 @@
+# Real Production Example
+
+Let’s say someone opens:
+
+https://www.google.com
+
+Now we follow EXACTLY what happens in real life.
+
+— -
+
+# 🔹 STEP 1: User Types Domain
+
+User types:
+
+www.google.com
+
+Browser does NOT know IP.
+
+It asks the OS:
+
+> “Do you know IP of www.google.com?”
+
+— -
+
+# 🔹 STEP 2: Local Cache Check
+
+Computer checks:
+
+1. Browser cache
+
+2. OS DNS cache
+
+3. Hosts file
+
+If not found → Go to DNS resolver.
+
+— -
+
+# 🔹 STEP 3: Query Goes to Recursive Resolver
+
+Your system sends request to DNS resolver.
+
+This can be:
+
+- Your ISP DNS
+
+— Or public DNS like Google Public DNS (8.8.8.8)
+
+— Or Cloudflare (1.1.1.1)
+
+Let’s assume Google Public DNS.
+
+Now the real DNS work starts.
+
+— -
+
+# 🔹 STEP 4: Resolver → Root Server
+
+Resolver asks:
+
+> “Where is google.com?”
+
+Root server replies:
+
+> “Ask the .com TLD server.”
+
+Root does NOT give IP.
+
+— -
+
+# 🔹 STEP 5: Resolver → .com TLD Server
+
+Become a Medium member
+Resolver asks:
+
+> “Where is google.com?”
+
+TLD server replies:
+
+> “Ask Google’s authoritative name server.”
+
+Example:
+
+ns1.google.com
+
+Still no IP yet.
+
+— -
+
+# 🔹 STEP 6: Resolver → Authoritative Server
+
+Now resolver asks Google’s authoritative server:
+
+> “What is IP for www.google.com?”
+
+Now the authoritative server gives:
+
+142.250.xxx.xxx
+
+Now resolver finally has the real IP.
+
+It sends it back to user.
+
+— -
+
+# 🔹 STEP 7: DNS Job Is Finished
+
+Important:
+
+👉 DNS ONLY gives IP address
+👉 DNS does NOT authenticate
+👉 DNS does NOT encrypt
+
+Now next step begins.
+
+— -
+
+# STEP 8: Authentication (TLS Handshake)
+
+Browser connects to that IP.
+
+Now secure process starts.
+
+Google’s server sends SSL certificate issued by:
+
+Google Trust Services
+
+Browser checks:
+
+✔ Is certificate valid?
+✔ Is it signed by trusted CA?
+✔ Does it match www.google.com?
+✔ Is certificate expired?
+
+If everything correct:
+
+🔒 Secure HTTPS connection established.
+
+Now website loads.
+
+🔁 Full Real Production Flow
+
+User → DNS Resolver
+↓
+Root
+↓
+TLD (.com)
+↓
+Authoritative (Google)
+↓
+IP returned
+↓
+Browser connects
+↓
+TLS Authentication
+↓
+Secure Website Loads
+
+
+
+
+
